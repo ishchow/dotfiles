@@ -59,7 +59,7 @@
 				},
 				{
 					"PackageIdentifier": "jdx.mise",
-					"Scope": "machine"
+					"Scope": "user"
 				},
 				{
 					"PackageIdentifier": "marlocarlo.psmux",
