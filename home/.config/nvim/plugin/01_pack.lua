@@ -54,7 +54,7 @@ if not vim.g.vscode then
       'https://github.com/seblyng/roslyn.nvim',
 
       -- Completion
-      'https://github.com/saghen/blink.cmp',
+      { src = 'https://github.com/saghen/blink.cmp', version = 'v1.10.2' },
       'https://github.com/fang2hou/blink-copilot',
       -- Snippets
       'https://github.com/rafamadriz/friendly-snippets',

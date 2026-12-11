@@ -284,7 +284,16 @@ if not vim.g.vscode then
   end)
 
   -- Configure dropbar.nvim (treesitter-based breadcrumbs in winbar)
-  require('dropbar').setup()
+  local dropbar_buf_events = vim.tbl_map(function(event)
+    -- Keep save-triggered updates on builds without BufModifiedSet.
+    if event == 'BufModifiedSet' and vim.fn.exists('##BufModifiedSet') == 0 then
+      return 'BufWritePost'
+    end
+    return event
+  end, require('dropbar.configs').opts.bar.update_events.buf)
+  require('dropbar').setup({
+    bar = { update_events = { buf = dropbar_buf_events } },
+  })
 
   -- Configure blink.cmp
   require('blink.cmp').setup({
